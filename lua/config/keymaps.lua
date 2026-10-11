@@ -42,10 +42,10 @@ map("n", "<C-k>", ss.move_cursor_up, { desc = "Go to Upper Split/Pane" })
 map("n", "<C-l>", ss.move_cursor_right, { desc = "Go to Right Split/Pane" })
 
 -- Resize splits and panes.
-map("n", "<C-Up>", ss.resize_up, { desc = "Resize Split Up" })
-map("n", "<C-Down>", ss.resize_down, { desc = "Resize Split Down" })
-map("n", "<C-Left>", ss.resize_left, { desc = "Resize Split Left" })
-map("n", "<C-Right>", ss.resize_right, { desc = "Resize Split Right" })
+map("n", "<M-h>", ss.resize_left, { desc = "Resize Split Left" })
+map("n", "<M-j>", ss.resize_down, { desc = "Resize Split Down" })
+map("n", "<M-k>", ss.resize_up, { desc = "Resize Split Up" })
+map("n", "<M-l>", ss.resize_right, { desc = "Resize Split Right" })
 
 -- Swap buffers with the window in the specified direction.
 map("n", "<leader>Wh", ss.swap_buf_left, { desc = "Swap Buffer Left" })

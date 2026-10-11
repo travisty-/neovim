@@ -1,9 +1,13 @@
 return {
   {
-    "mrjones2014/smart-splits.nvim",
+    "smart-splits-nvim/smart-splits.nvim",
     lazy = false, -- @pane-is-vim
     opts = {
-      at_edge = "stop",
+      mux = { backend = "smart-splits-backend-tmux" },
+      move = { at_edge = "stop" },
+    },
+    dependencies = {
+      { "smart-splits-nvim/backend-tmux", main = "smart-splits-backend-tmux" },
     },
   },
   {
