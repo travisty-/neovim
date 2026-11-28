@@ -48,9 +48,9 @@ function M.override(opts)
     { "mason-org/mason-lspconfig.nvim", enabled = false },
     {
       "nvim-treesitter/nvim-treesitter",
-      opts = function(_, opts)
-        opts.ensure_installed = {}
-        return opts
+      opts = function(_, treesitter_opts)
+        treesitter_opts.ensure_installed = {}
+        return treesitter_opts
       end,
     },
   })
