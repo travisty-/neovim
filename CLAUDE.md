@@ -25,7 +25,7 @@ The matching Nix-side configuration lives in the companion dotfiles repo at `mod
 ## Layout
 
 - `init.lua` — bootstrap (one line: `require("config.lazy")`).
-- `lua/config/lazy.lua` — lazy.nvim bootstrap, LazyVim import, extras imports, lazy.setup options. Wrapped via `require("config.nix").override(opts)` — the only line that diverges from the LazyVim starter.
+- `lua/config/lazy.lua` — lazy.nvim bootstrap, LazyVim import, lazy.setup options. The bootstrap block is verbatim from the LazyVim starter. The options table is passed through `require("config.nix").override(opts)`.
 - `lua/config/{options,keymaps,autocmds}.lua` — LazyVim's per-concern overrides for built-in defaults.
 - `lua/config/<feature>.lua` — self-contained feature modules: helper predicates as named top-level locals, behavior behind `M.setup()`, wired up from a standard config file. E.g. `config/dashboard.lua` (reopen the dashboard after the last buffer closes) is invoked by `config/autocmds.lua`.
 - `lua/config/nix.lua` — the Nix bridge above.
@@ -49,7 +49,7 @@ The matching Nix-side configuration lives in the companion dotfiles repo at `mod
 
 No test suite — verify edits headlessly (no GUI needed; `nvim` may be Nix-wrapped):
 
-- **Startup is clean:** `nvim --headless "+qa"` exits 0 with no output when the config and every spec load without error (custom plugins load at startup since `defaults.lazy = false`).
+- **Startup is clean:** `nvim --headless "+qa"` exits 0 with no output when the config and every spec load without error (custom plugins load at startup because lazy.nvim's `defaults.lazy` defaults to `false`).
 - **An override/extra merged as intended:** `nvim --headless -c "lua print(vim.inspect(require('lazy.core.plugin').values(require('lazy.core.config').plugins['<plugin>.nvim'], 'opts', false)))" -c "qa"` prints the final merged `opts` (swap `'opts'` for `'keys'` to check keymaps). This is the reliable way to confirm a `lua/plugins/*.lua` override layered correctly onto a LazyVim extra.
 - **Install a newly added plugin:** `nvim --headless "+Lazy! install" +qa` (installs missing only, re-locks `lazy-lock.json`).
 - **Plugin health:** `:checkhealth <plugin>`; for a lazy-loaded plugin, run `require("lazy").load({ plugins = { "<plugin>.nvim" } })` first or it reports "no healthcheck found".
