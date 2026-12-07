@@ -17,30 +17,29 @@ return {
             finder = function()
               local items = {}
               local list = require("harpoon"):list()
-              for i, item in ipairs(list.items) do
-                local ctx = item.context or {}
-                table.insert(items, {
-                  idx = i,
-                  text = item.value,
-                  file = item.value,
-                  pos = {
-                    ctx.row or 0,
-                    ctx.col or 0,
-                  },
-                })
+              for slot = 1, list:length() do
+                local item = list:get(slot)
+                if item then
+                  local ctx = item.context or {}
+                  table.insert(items, {
+                    slot = slot,
+                    label = tostring(slot),
+                    text = item.value,
+                    file = item.value,
+                    pos = {
+                      ctx.row or 0,
+                      ctx.col or 0,
+                    },
+                  })
+                end
               end
               return items
             end,
             actions = {
               harpoon_delete = function(picker)
                 local list = require("harpoon"):list()
-                local selected = picker:selected({ fallback = true })
-                -- Descending order to avoid shifting indexes when removing items.
-                table.sort(selected, function(a, b)
-                  return a.idx > b.idx
-                end)
-                for _, item in ipairs(selected) do
-                  list:remove_at(item.idx)
+                for _, item in ipairs(picker:selected({ fallback = true })) do
+                  list:remove_at(item.slot)
                 end
                 picker:refresh()
               end,
@@ -53,7 +52,7 @@ return {
               picker:close()
               if item then
                 local list = require("harpoon"):list()
-                list:select(item.idx)
+                list:select(item.slot)
               end
             end,
           },
