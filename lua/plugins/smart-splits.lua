@@ -3,11 +3,22 @@ return {
     "smart-splits-nvim/smart-splits.nvim",
     lazy = false, -- @pane-is-vim
     opts = {
-      mux = { backend = "smart-splits-backend-tmux" },
-      move = { at_edge = "stop" },
+      mux = {
+        backend = {
+          "smart-splits-backend-tmux",
+          "smart-splits-backend-rex",
+        },
+      },
+      move = {
+        at_edge = "stop",
+      },
     },
     dependencies = {
-      { "smart-splits-nvim/backend-tmux", main = "smart-splits-backend-tmux" },
+      { "rawnly/smart-splits-backend-rex" },
+      {
+        "smart-splits-nvim/backend-tmux",
+        main = "smart-splits-backend-tmux",
+      },
     },
   },
   {
