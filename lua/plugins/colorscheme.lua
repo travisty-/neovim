@@ -2,7 +2,14 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "everforest",
+      colorscheme = "luna",
+    },
+  },
+  {
+    "wtfox/luna.nvim",
+    lazy = true,
+    opts = {
+      transparent = true,
     },
   },
   {
@@ -28,13 +35,6 @@ return {
         italic = true,
         transparency = true,
       },
-    },
-  },
-  {
-    "wtfox/luna.nvim",
-    lazy = true,
-    opts = {
-      transparent = true,
     },
   },
 }
